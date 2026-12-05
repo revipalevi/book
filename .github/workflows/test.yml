@@ -50,6 +50,25 @@ jobs:
 
       - name: Test
         run: vp run test
+        env:
+          COVERAGE: "true"
+
+      - name: Upload root coverage to Qlty
+        if: github.event.pull_request.head.repo.fork != true
+        uses: qltysh/qlty-action/coverage@v2
+        with:
+          oidc: true
+          files: coverage/lcov.info
+          total-parts-count: 2
+
+      - name: Upload perf coverage to Qlty
+        if: github.event.pull_request.head.repo.fork != true
+        uses: qltysh/qlty-action/coverage@v2
+        with:
+          oidc: true
+          files: perf/coverage/lcov.info
+          add-prefix: perf/
+          total-parts-count: 2
 
   build:
     name: vocs build
