@@ -84,5 +84,9 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts'],
+    coverage: {
+      enabled: process.env.COVERAGE === 'true',
+      reporter: ['text', 'lcov'],
+    },
   },
 })
